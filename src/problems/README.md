@@ -54,7 +54,7 @@ A stub throws until you write it, so a problem is solved when all its tests pass
 
 | | # | Problem | Difficulty |
 |---|---|---|---|
-| ⬜ | 121 | [Best Time to Buy and Sell Stock](./03_sliding_window/0121_best_time_to_buy_and_sell_stock.hpp) | Easy |
+| ✅ | 121 | [Best Time to Buy and Sell Stock](./03_sliding_window/0121_best_time_to_buy_and_sell_stock.hpp) | Easy |
 | ⬜ | 3 | [Longest Substring Without Repeating Characters](./03_sliding_window/0003_longest_substring_without_repeating_characters.hpp) | Medium |
 | ⬜ | 424 | [Longest Repeating Character Replacement](./03_sliding_window/0424_longest_repeating_character_replacement.hpp) | Medium |
 | ⬜ | 76 | [Minimum Window Substring](./03_sliding_window/0076_minimum_window_substring.hpp) | Hard |

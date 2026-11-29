@@ -14,20 +14,35 @@
 // Constraints: 1 <= n <= 10^5; 0 <= prices[i] <= 10^4.
 // ----------------------------------------------------------------------------
 // My notes (fill in after solving):
-//   Approach:
-//   Time: O(?)   Space: O(?)
+//   Approach: Use two pointers to track left, right and start from first element.
+//             Iterate right through items.
+//             Move left to right if current right price is smaller than left price.
+//             Only update max profit if current delta is higher.
+//   Time: O(n) - Only linearly iterating over items
+//   Space: O(1) - Only used 2 pointers for left, right
 // ============================================================================
 
-#include <stdexcept>
 #include <vector>
+#include <algorithm>
 
 namespace lc0121 {
 
 class Solution {
 public:
-    // TODO: not implemented yet
     int maxProfit(std::vector<int>& prices) {
-        throw std::logic_error("lc0121::maxProfit not implemented");
+        int max_profit = 0;
+
+        for (size_t left = 0, right = 0; right < prices.size(); ++right) {
+            if (prices[right] < prices[left]) {
+                //Only move left to right, if the current(right) price is less than left.
+                left = right;
+            } else {
+                // Only update max_profit if the current delta is higher.
+                max_profit = std::max(max_profit, (prices[right] - prices[left]));
+            }
+        }
+
+        return max_profit;
     }
 };
 

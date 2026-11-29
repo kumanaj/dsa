@@ -33,9 +33,24 @@ namespace lc0417 {
 
 class Solution {
 public:
-    // TODO: not implemented yet
+     void dfs(std::vector<std::vector<char>>& grid, 
+        std::vector<std::vector<bool>>& visited,
+        int src_row, int src_col) {
+
+        if (src_row < 0 || src_row >= grid.size()) return;
+        if (src_col < 0 || src_col >= grid[0].size()) return;
+        if (grid[src_row][src_col] == '0' || visited[src_row][src_col]) return;
+
+        visited[src_row][src_col] = true;
+        
+        dfs(grid, visited, src_row + 1, src_col);
+        dfs(grid, visited, src_row, src_col + 1);
+        dfs(grid, visited, src_row - 1, src_col);
+        dfs(grid, visited, src_row, src_col - 1);
+    }
+    
     std::vector<std::vector<int>> pacificAtlantic(std::vector<std::vector<int>>& heights) {
-        throw std::logic_error("lc0417::pacificAtlantic not implemented");
+        
     }
 };
 
