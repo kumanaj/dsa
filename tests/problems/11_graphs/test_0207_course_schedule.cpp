@@ -19,3 +19,8 @@ TEST(CourseScheduleTest, TwoCourseCycle) {
 TEST(CourseScheduleTest, LongerCycle) {
     EXPECT_FALSE(solve(4, {{0, 1}, {1, 2}, {2, 0}, {3, 0}}));
 }
+
+TEST(CourseScheduleTest, UnconnectedCourses) {
+    EXPECT_TRUE(solve(3, {}));                 // no prerequisites at all
+    EXPECT_TRUE(solve(4, {{1, 0}, {3, 2}}));   // two separate chains
+}
