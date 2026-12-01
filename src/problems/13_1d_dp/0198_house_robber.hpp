@@ -14,20 +14,35 @@
 // Constraints: 1 <= n <= 100; 0 <= nums[i] <= 400.
 // ----------------------------------------------------------------------------
 // My notes (fill in after solving):
-//   Approach:
-//   Time: O(?)   Space: O(?)
+//   Approach: f(i) = most money from houses 0..i.
+//             At house i, either skip it (keep f(i-1)) or rob it, which
+//             rules out house i-1 (nums[i] + f(i-2)):
+//               f(i) = max(f(i-1), nums[i] + f(i-2))
+//             Only the last two values are needed, so keep two variables.
+//             Both start at 0 (no houses yet), so 1 or 2 houses need no
+//             special case.
+//   Time: O(n) - one pass over the houses.
+//   Space: O(1) - only two variables.
 // ============================================================================
 
-#include <stdexcept>
+#include <algorithm>
 #include <vector>
 
 namespace lc0198 {
 
 class Solution {
 public:
-    // TODO: not implemented yet
     int rob(std::vector<int>& nums) {
-        throw std::logic_error("lc0198::rob not implemented");
+        int prev = 0;   // best from the houses before the previous one
+        int curr = 0;   // best from all houses so far
+
+        for (int money : nums) {
+            int next = std::max(curr, prev + money);   // skip it, or rob it
+            prev = curr;
+            curr = next;
+        }
+
+        return curr;
     }
 };
 
