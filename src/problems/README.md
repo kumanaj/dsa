@@ -143,7 +143,7 @@ A stub throws until you write it, so a problem is solved when all its tests pass
 |---|---|---|---|
 | ✅ | 70 | [Climbing Stairs](./13_1d_dp/0070_climbing_stairs.hpp) | Easy |
 | ✅ | 198 | [House Robber](./13_1d_dp/0198_house_robber.hpp) | Medium |
-| ⬜ | 213 | [House Robber II](./13_1d_dp/0213_house_robber_ii.hpp) | Medium |
+| ✅ | 213 | [House Robber II](./13_1d_dp/0213_house_robber_ii.hpp) | Medium |
 | ⬜ | 5 | [Longest Palindromic Substring](./13_1d_dp/0005_longest_palindromic_substring.hpp) | Medium |
 | ⬜ | 647 | [Palindromic Substrings](./13_1d_dp/0647_palindromic_substrings.hpp) | Medium |
 | ⬜ | 91 | [Decode Ways](./13_1d_dp/0091_decode_ways.hpp) | Medium |

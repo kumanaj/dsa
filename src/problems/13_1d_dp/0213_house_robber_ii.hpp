@@ -16,20 +16,44 @@
 // Constraints: 1 <= n <= 100; 0 <= nums[i] <= 1000.
 // ----------------------------------------------------------------------------
 // My notes (fill in after solving):
-//   Approach:
-//   Time: O(?)   Space: O(?)
+//   Approach: On a circle, house 0 and house n-1 can't both be robbed, so
+//             solve the street problem (House Robber 198) twice and take the
+//             larger answer: once on houses 0..n-2 (skip the last) and once
+//             on houses 1..n-1 (skip the first).
+//             rob_range is the 198 loop on [start, end): prev and curr both
+//             start at 0, next = max(curr, prev + nums[i]).
+//             One house is the only special case (both ranges would be empty).
+//   Time: O(n) - two passes over the houses.
+//   Space: O(1) - two variables per pass.
 // ============================================================================
 
-#include <stdexcept>
+#include <algorithm>
 #include <vector>
 
 namespace lc0213 {
 
 class Solution {
 public:
-    // TODO: not implemented yet
     int rob(std::vector<int>& nums) {
-        throw std::logic_error("lc0213::rob not implemented");
+        int n = nums.size();
+        if (n == 1) return nums[0];
+        return std::max(rob_range(nums, 0, n - 1),    // skip the last house
+                        rob_range(nums, 1, n));       // skip the first house
+    }
+
+private:
+    // House Robber 198 on houses [start, end).
+    int rob_range(const std::vector<int>& nums, int start, int end) {
+        int prev = 0;   // best from the houses before the previous one
+        int curr = 0;   // best from the houses so far
+
+        for (int i = start; i < end; i++) {
+            int next = std::max(curr, prev + nums[i]);   // skip it, or rob it
+            prev = curr;
+            curr = next;
+        }
+
+        return curr;
     }
 };
 
