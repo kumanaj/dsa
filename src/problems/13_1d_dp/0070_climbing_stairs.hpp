@@ -14,19 +14,29 @@
 // Constraints: 1 <= n <= 45.
 // ----------------------------------------------------------------------------
 // My notes (fill in after solving):
-//   Approach:
-//   Time: O(?)   Space: O(?)
+//   Approach: To reach step i, the last move was either 1 step (from i - 1)
+//             or 2 steps (from i - 2), so ways(i) = ways(i - 1) + ways(i - 2)
+//             (Fibonacci). Only the last two values are needed, so keep two
+//             variables and move them up one step at a time.
+//   Time: O(n) - one pass from step 1 up to step n.
+//   Space: O(1) - only two variables.
 // ============================================================================
-
-#include <stdexcept>
 
 namespace lc0070 {
 
 class Solution {
 public:
-    // TODO: not implemented yet
     int climbStairs(int n) {
-        throw std::logic_error("lc0070::climbStairs not implemented");
+        int prev = 1;   // ways to reach step 0
+        int curr = 1;   // ways to reach step 1
+
+        for (int step = 2; step <= n; step++) {
+            int next = curr + prev;
+            prev = curr;
+            curr = next;
+        }
+
+        return curr;    // ways to reach step n
     }
 };
 
