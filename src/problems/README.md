@@ -148,7 +148,7 @@ A stub throws until you write it, so a problem is solved when all its tests pass
 | ⬜ | 647 | [Palindromic Substrings](./13_1d_dp/0647_palindromic_substrings.hpp) | Medium |
 | ⬜ | 91 | [Decode Ways](./13_1d_dp/0091_decode_ways.hpp) | Medium |
 | ✅ | 322 | [Coin Change](./13_1d_dp/0322_coin_change.hpp) | Medium |
-| ⬜ | 152 | [Maximum Product Subarray](./13_1d_dp/0152_maximum_product_subarray.hpp) | Medium |
+| ✅ | 152 | [Maximum Product Subarray](./13_1d_dp/0152_maximum_product_subarray.hpp) | Medium |
 | ⬜ | 139 | [Word Break](./13_1d_dp/0139_word_break.hpp) | Medium |
 | ✅ | 300 | [Longest Increasing Subsequence](./13_1d_dp/0300_longest_increasing_subsequence.hpp) | Medium |
 
