@@ -16,20 +16,41 @@
 // Follow-up:   O(n log n) time.
 // ----------------------------------------------------------------------------
 // My notes (fill in after solving):
-//   Approach:
-//   Time: O(?)   Space: O(?)
+//   Approach: lis[i] = length of the longest increasing subsequence that
+//             ends at nums[i]. Every element alone has length 1. For each
+//             earlier j with nums[j] < nums[i], nums[i] can extend that
+//             subsequence: lis[i] = max(lis[i], lis[j] + 1).
+//             The answer is the largest lis[i], because the longest
+//             subsequence can end anywhere.
+//   Time: O(n^2) - every i looks at every earlier j.
+//   Space: O(n) - the lis array.
+//   Follow-up: O(n log n) keeps tails[k] = smallest value that can end an
+//              increasing subsequence of length k + 1, and places each
+//              number with std::lower_bound; the answer is tails.size().
 // ============================================================================
 
-#include <stdexcept>
+#include <algorithm>
 #include <vector>
 
 namespace lc0300 {
 
 class Solution {
 public:
-    // TODO: not implemented yet
     int lengthOfLIS(std::vector<int>& nums) {
-        throw std::logic_error("lc0300::lengthOfLIS not implemented");
+        int n = nums.size();
+
+        // lis[i] = longest increasing subsequence ending at nums[i]
+        std::vector<int> lis(n, 1);
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < i; j++) {
+                if (nums[j] < nums[i]) {
+                    lis[i] = std::max(lis[i], lis[j] + 1);
+                }
+            }
+        }
+
+        return *std::max_element(lis.begin(), lis.end());
     }
 };
 
