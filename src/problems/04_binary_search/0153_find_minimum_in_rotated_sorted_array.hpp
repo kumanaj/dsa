@@ -16,20 +16,54 @@
 // Constraints: 1 <= n <= 5000; values are distinct; -5000 <= nums[i] <= 5000.
 // ----------------------------------------------------------------------------
 // My notes (fill in after solving):
-//   Approach:
-//   Time: O(?)   Space: O(?)
+//   Approach: Binary search, comparing nums[middle] with nums[right]:
+//             - nums[middle] < nums[right]: middle..right is sorted, so the
+//               minimum is at middle or before it -> right = middle.
+//             - otherwise: the drop is after middle, and middle (bigger than
+//               nums[right]) can't be the minimum -> left = middle + 1.
+//             Each step shrinks [left, right]; when left == right, that's
+//             the minimum. Comparing with nums[left] doesn't work: the
+//             minimum can be at left (e.g. an array that isn't rotated).
+//   Why nums[middle] < nums[right] means middle..right is sorted:
+//             A rotated sorted array is two increasing runs, A then B:
+//
+//               [4, 5, 6, 7, 0, 1, 2]
+//                └── run A ─┘ └ run B ┘
+//                         ↑
+//                     the only "drop" (7 -> 0)
+//
+//             So it has at most one drop, and every value in A is bigger
+//             than every value in B.
+//             If the drop is inside middle..right, middle is in A and right
+//             is in B, so nums[middle] > nums[right]. If it isn't, every
+//             step goes up, so the section is sorted and
+//             nums[middle] < nums[right]. The endpoints alone tell the two
+//             cases apart. This needs distinct values: with duplicates
+//             (LeetCode 154) equal endpoints say nothing, e.g. [1,1,1,0,1].
+//   Time: O(log n) - the range halves every step.
+//   Space: O(1).
 // ============================================================================
 
-#include <stdexcept>
 #include <vector>
 
 namespace lc0153 {
 
 class Solution {
 public:
-    // TODO: not implemented yet
     int findMin(std::vector<int>& nums) {
-        throw std::logic_error("lc0153::findMin not implemented");
+        int n = nums.size();
+        int left = 0, right = n - 1;
+
+        while (left < right) {
+            int middle = (left + right) / 2;
+            if (nums[middle] < nums[right]) {
+                right = middle;
+            } else {
+                left = middle + 1;
+            }
+        }
+
+        return nums[left];
     }
 };
 

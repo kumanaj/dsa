@@ -63,7 +63,7 @@ A stub throws until you write it, so a problem is solved when all its tests pass
 
 | | # | Problem | Difficulty |
 |---|---|---|---|
-| ⬜ | 153 | [Find Minimum in Rotated Sorted Array](./04_binary_search/0153_find_minimum_in_rotated_sorted_array.hpp) | Medium |
+| ✅ | 153 | [Find Minimum in Rotated Sorted Array](./04_binary_search/0153_find_minimum_in_rotated_sorted_array.hpp) | Medium |
 | ⬜ | 33 | [Search in Rotated Sorted Array](./04_binary_search/0033_search_in_rotated_sorted_array.hpp) | Medium |
 
 ### 05 · Linked List
