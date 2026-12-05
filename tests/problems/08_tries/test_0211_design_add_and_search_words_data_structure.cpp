@@ -27,3 +27,13 @@ TEST(DesignAddAndSearchWordsDataStructureTest, DotsTryEveryBranch) {
     EXPECT_TRUE(dict.search(".d"));   // first branch ('a') fails, second ('c') matches
     EXPECT_TRUE(dict.search(".."));
 }
+
+TEST(DesignAddAndSearchWordsDataStructureTest, DotMustEndOnWholeWord) {
+    lc0211::WordDictionary dict;
+    dict.addWord("abc");
+    dict.addWord("xb");
+    // Branch 'a' reaches node "ab", which exists but isn't the end of a word;
+    // only branch 'x' ends on a whole word ("xb").
+    EXPECT_TRUE(dict.search(".b"));
+    EXPECT_FALSE(dict.search("a."));   // "ab" is only a prefix of "abc"
+}

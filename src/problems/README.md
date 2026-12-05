@@ -104,7 +104,7 @@ A stub throws until you write it, so a problem is solved when all its tests pass
 | | # | Problem | Difficulty |
 |---|---|---|---|
 | ✅ | 208 | [Implement Trie (Prefix Tree)](./08_tries/0208_implement_trie_prefix_tree.hpp) | Medium |
-| ⬜ | 211 | [Design Add and Search Words Data Structure](./08_tries/0211_design_add_and_search_words_data_structure.hpp) | Medium |
+| ✅ | 211 | [Design Add and Search Words Data Structure](./08_tries/0211_design_add_and_search_words_data_structure.hpp) | Medium |
 | ⬜ | 212 | [Word Search II](./08_tries/0212_word_search_ii.hpp) | Hard |
 
 ### 09 · Backtracking
