@@ -18,35 +18,85 @@
 //              at most 3 * 10^4 calls in total.
 // ----------------------------------------------------------------------------
 // My notes (fill in after solving):
-//   Approach:
-//   Time: O(?)   Space: O(?)
+//   Approach: Each node has 26 child pointers (one per letter) and is_end,
+//             which marks that a word ends at this node.
+//               insert:     walk down letter by letter, creating missing
+//                           nodes; mark the last node is_end.
+//               search:     walk down; true only if every letter exists and
+//                           the last node is_end ("app" vs "apple").
+//               startsWith: walk down; true if every letter exists.
+//             search and startsWith share find_node, which returns the node
+//             at the end of a string or nullptr. The destructor frees every
+//             node (children first), and copying is disabled.
+//   Time: O(L) per operation, L = length of the word or prefix.
+//   Space: O(total letters inserted * 26) in the worst case (26 pointers
+//          per node).
 // ============================================================================
 
-#include <stdexcept>
 #include <string>
 
 namespace lc0208 {
 
+struct TrieNode {
+    TrieNode* children[26] {nullptr};
+    bool is_end = false;
+};
+
 class Trie {
 public:
-    // TODO: not implemented yet
-    Trie() {
-        throw std::logic_error("lc0208::Trie::Trie not implemented");
+    Trie() : root(new TrieNode()) { }
+
+    ~Trie() {
+        free_node(root);
     }
 
-    // TODO: not implemented yet
+    // Disable copy
+    Trie(const Trie&) = delete;
+    Trie& operator=(const Trie&) = delete;
+
     void insert(std::string word) {
-        throw std::logic_error("lc0208::Trie::insert not implemented");
+        TrieNode* current = root;
+        for (char c : word) {
+            int index = c - 'a';
+            if (!current->children[index]) {
+                current->children[index] = new TrieNode();
+            }
+            current = current->children[index];
+        }
+        current->is_end = true;
     }
 
-    // TODO: not implemented yet
     bool search(std::string word) {
-        throw std::logic_error("lc0208::Trie::search not implemented");
+        TrieNode* node = find_node(word);
+        return node && node->is_end;
     }
 
-    // TODO: not implemented yet
     bool startsWith(std::string prefix) {
-        throw std::logic_error("lc0208::Trie::startsWith not implemented");
+        return find_node(prefix) != nullptr;
+    }
+
+private:
+    TrieNode* root;
+
+    // Walk down the trie along s. Returns the node at the end of s,
+    // or nullptr if some letter is missing.
+    TrieNode* find_node(const std::string& s) {
+        TrieNode* current = root;
+        for (char c : s) {
+            int index = c - 'a';
+            if (!current->children[index]) return nullptr;
+            current = current->children[index];
+        }
+        return current;
+    }
+
+    // Delete a node and everything below it: children first, then the node.
+    void free_node(TrieNode* node) {
+        if (!node) return;
+        for (TrieNode* child : node->children) {
+            free_node(child);
+        }
+        delete node;
     }
 };
 
