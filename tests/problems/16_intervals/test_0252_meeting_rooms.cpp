@@ -20,3 +20,8 @@ TEST(MeetingRoomsTest, NoOverlap) {
 TEST(MeetingRoomsTest, BackToBackAndUnsorted) {
     EXPECT_TRUE(solve({Interval(8, 10), Interval(0, 8)}));
 }
+
+TEST(MeetingRoomsTest, LaterMeetingsOverlap) {
+    // The conflict is between the 2nd and 3rd meetings, not with the first one.
+    EXPECT_FALSE(solve({Interval(0, 5), Interval(6, 10), Interval(8, 9)}));
+}

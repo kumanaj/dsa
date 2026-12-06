@@ -16,11 +16,16 @@
 // Constraints: 0 <= intervals.length <= 500; 0 <= start < end <= 10^6.
 // ----------------------------------------------------------------------------
 // My notes (fill in after solving):
-//   Approach:
-//   Time: O(?)   Space: O(?)
+//   Approach: The input isn't sorted, so sort by start. Then one person can
+//             attend everything exactly when each meeting starts at or after
+//             the previous one ends (<=, so back-to-back is fine). Keep
+//             last_end, move it forward after each meeting that fits, and
+//             return false at the first conflict. 0 meetings -> true.
+//   Time: O(n log n) - the sort dominates; the check is O(n).
+//   Space: O(1) extra (plus O(log n) inside std::sort).
 // ============================================================================
 
-#include <stdexcept>
+#include <algorithm>
 #include <vector>
 
 namespace lc0252 {
@@ -37,9 +42,23 @@ public:
 
 class Solution {
 public:
-    // TODO: not implemented yet
     bool canAttendMeetings(std::vector<Interval>& intervals) {
-        throw std::logic_error("lc0252::canAttendMeetings not implemented");
+        if (intervals.empty()) return true;
+
+        std::sort(intervals.begin(), intervals.end(),
+                  [](const Interval& a, const Interval& b) { return a.start < b.start; });
+
+        int last_end = intervals[0].end;
+
+        for (size_t i = 1; i < intervals.size(); i++) {
+            if (last_end <= intervals[i].start) {
+                last_end = intervals[i].end;
+            } else {
+                return false;
+            }
+        }
+
+        return true;
     }
 };
 
