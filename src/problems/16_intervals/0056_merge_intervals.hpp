@@ -16,20 +16,44 @@
 // Constraints: 1 <= intervals.length <= 10^4; 0 <= start <= end <= 10^4.
 // ----------------------------------------------------------------------------
 // My notes (fill in after solving):
-//   Approach:
-//   Time: O(?)   Space: O(?)
+//   Approach: Sort by start, so overlapping intervals end up next to each
+//             other; then each interval only needs comparing with the last
+//             merged one. One pass:
+//               - starts after the last end -> start a new merged interval.
+//               - otherwise (<=, so touching ones merge) -> widen the last
+//                 end with max (an interval can sit inside the previous one,
+//                 e.g. [1,10] then [2,3]).
+//   Time: O(n log n) - the sort dominates; the merge pass is O(n).
+//   Space: O(n) for the result (plus O(log n) inside std::sort).
 // ============================================================================
 
-#include <stdexcept>
+#include <algorithm>
 #include <vector>
 
 namespace lc0056 {
 
 class Solution {
 public:
-    // TODO: not implemented yet
     std::vector<std::vector<int>> merge(std::vector<std::vector<int>>& intervals) {
-        throw std::logic_error("lc0056::merge not implemented");
+        // Sort by start. The default sort (start, then end) works too: ties
+        // don't matter, because equal starts always overlap and we take the
+        // max end.
+        std::sort(intervals.begin(), intervals.end(),
+                  [](const std::vector<int>& a, const std::vector<int>& b) { return a[0] < b[0]; });
+
+        std::vector<std::vector<int>> result = { intervals[0] };
+
+        for (size_t i = 1; i < intervals.size(); i++) {
+            if (intervals[i][0] > result.back()[1]) {
+                // Starts after the last merged interval ends: a new interval.
+                result.push_back(intervals[i]);
+            } else {
+                // Overlaps or touches: widen the last merged interval.
+                result.back()[1] = std::max(result.back()[1], intervals[i][1]);
+            }
+        }
+
+        return result;
     }
 };
 

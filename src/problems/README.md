@@ -171,7 +171,7 @@ A stub throws until you write it, so a problem is solved when all its tests pass
 | | # | Problem | Difficulty |
 |---|---|---|---|
 | ✅ | 57 | [Insert Interval](./16_intervals/0057_insert_interval.hpp) | Medium |
-| ⬜ | 56 | [Merge Intervals](./16_intervals/0056_merge_intervals.hpp) | Medium |
+| ✅ | 56 | [Merge Intervals](./16_intervals/0056_merge_intervals.hpp) | Medium |
 | ⬜ | 435 | [Non-overlapping Intervals](./16_intervals/0435_non_overlapping_intervals.hpp) | Medium |
 | ⬜ | 252 | [Meeting Rooms](./16_intervals/0252_meeting_rooms.hpp) | Easy |
 | ⬜ | 253 | [Meeting Rooms II](./16_intervals/0253_meeting_rooms_ii.hpp) | Medium |
