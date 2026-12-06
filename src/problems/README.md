@@ -192,4 +192,4 @@ A stub throws until you write it, so a problem is solved when all its tests pass
 |---|---|---|---|
 | ⬜ | 48 | [Rotate Image](./18_math_geometry/0048_rotate_image.hpp) | Medium |
 | ⬜ | 54 | [Spiral Matrix](./18_math_geometry/0054_spiral_matrix.hpp) | Medium |
-| ⬜ | 73 | [Set Matrix Zeroes](./18_math_geometry/0073_set_matrix_zeroes.hpp) | Medium |
+| ✅ | 73 | [Set Matrix Zeroes](./18_math_geometry/0073_set_matrix_zeroes.hpp) | Medium |

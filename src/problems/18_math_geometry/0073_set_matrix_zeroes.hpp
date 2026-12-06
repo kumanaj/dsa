@@ -17,20 +17,92 @@
 //              extra space?
 // ----------------------------------------------------------------------------
 // My notes (fill in after solving):
-//   Approach:
-//   Time: O(?)   Space: O(?)
+//   Approach: setZeroes (default) records which rows and which columns hold a
+//             zero, then zeroes every cell whose row or column is marked.
+//             setZeroesConstantSpace keeps those same flags in the matrix's own
+//             first row/column, plus two booleans for the first row/column.
+//   Time: O(m*n)   Space: O(m + n)  (O(1) for setZeroesConstantSpace)
+//
+//   | Approach                    | Time                    | Space  |
+//   |-----------------------------|-------------------------|--------|
+//   | Row/column flags (default)  | O(m*n)                  | O(m+n) |
+//   | First row/column as markers | O(m*n)                  | O(1)   |
 // ============================================================================
 
-#include <stdexcept>
 #include <vector>
 
 namespace lc0073 {
 
 class Solution {
 public:
-    // TODO: not implemented yet
+    // O(m + n) space: remember which rows and columns contain a zero
     void setZeroes(std::vector<std::vector<int>>& matrix) {
-        throw std::logic_error("lc0073::setZeroes not implemented");
+        int rows = matrix.size();
+        int cols = matrix[0].size();
+        std::vector<bool> zeroRow(rows, false);
+        std::vector<bool> zeroCol(cols, false);
+
+        // Pass 1: remember which rows and columns have a zero
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (matrix[r][c] == 0) {
+                    zeroRow[r] = true;
+                    zeroCol[c] = true;
+                }
+            }
+        }
+
+        // Pass 2: a cell becomes zero if its row or its column is marked
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (zeroRow[r] || zeroCol[c]) {
+                    matrix[r][c] = 0;
+                }
+            }
+        }
+    }
+
+    // O(1) space: use the first row/column as the markers
+    void setZeroesConstantSpace(std::vector<std::vector<int>>& matrix) {
+        int rows = matrix.size();
+        int cols = matrix[0].size();
+        bool firstRowHasZero = false;
+        bool firstColHasZero = false;
+
+        // 1. Check the first row and column before we overwrite them with markers
+        for (int c = 0; c < cols; c++) {
+            if (matrix[0][c] == 0) firstRowHasZero = true;
+        }
+        for (int r = 0; r < rows; r++) {
+            if (matrix[r][0] == 0) firstColHasZero = true;
+        }
+
+        // 2. Use the first row/column as markers for the rest of the matrix
+        for (int r = 1; r < rows; r++) {
+            for (int c = 1; c < cols; c++) {
+                if (matrix[r][c] == 0) {
+                    matrix[r][0] = 0;   // mark this row
+                    matrix[0][c] = 0;   // mark this column
+                }
+            }
+        }
+
+        // 3. Zero the inner cells using the markers
+        for (int r = 1; r < rows; r++) {
+            for (int c = 1; c < cols; c++) {
+                if (matrix[r][0] == 0 || matrix[0][c] == 0) {
+                    matrix[r][c] = 0;
+                }
+            }
+        }
+
+        // 4. Zero the first row/column last, so the markers aren't destroyed early
+        if (firstRowHasZero) {
+            for (int c = 0; c < cols; c++) matrix[0][c] = 0;
+        }
+        if (firstColHasZero) {
+            for (int r = 0; r < rows; r++) matrix[r][0] = 0;
+        }
     }
 };
 
